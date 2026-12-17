@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Storybook Escape</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h20v28H6z' fill='%23b8462f'/%3E%3Ccircle cx='21' cy='17' r='2.4' fill='%23f3c969'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#d3dfc4;--wall2:#c6d4b5;--panel:#3c6a58;--panel2:#305746;--trim:#f4eeda;--floor1:#e6d9ba;--floor2:#b98f5d;--ink:#22362d;--brass:#e2b553;--glow:#ffe7a3;--red:#b8462f;--sign:'Do Hyeon','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:400 16px/1.6 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:var(--wall);word-break:keep-all}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1c5fd0;outline-offset:3px}
+h1:focus{outline:none}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--sign);font-weight:400;margin:0;line-height:1.15}
+.bar{display:flex;align-items:center;gap:16px;padding:14px max(20px,calc(50vw - 600px))}
+.bar .name{font:400 22px/1 var(--sign)}
+.text{background:none;border:0;padding:8px 2px;text-decoration:underline;text-underline-offset:4px}
+.bar .text:last-child{margin-left:auto}
+
+/* 로그인: 비밀번호판이 달린 문 */
+#login{min-height:100%;display:grid;grid-template-rows:1fr auto;background:linear-gradient(var(--wall),var(--wall2))}
+#login .frame{align-self:end;justify-self:center;position:relative;width:min(92vw,400px);margin-top:20px;padding:14px 14px 0;background:var(--trim);box-shadow:0 0 0 2px #0000001f;perspective:1500px}
+#login .beyond{position:absolute;inset:14px 14px 0;background:radial-gradient(90% 70% at 50% 55%,#fff6d6,var(--glow) 55%,#e9b75a)}
+#login form{position:relative;background:var(--red);padding:26px 26px 30px;transform-origin:0 50%;transition:transform .8s cubic-bezier(.5,0,.3,1);backface-visibility:hidden}
+#login form::before{content:"";position:absolute;inset:12px;border:2px solid #00000030;box-shadow:inset 2px 2px 0 #ffffff24;pointer-events:none}
+#login.open form{transform:rotateY(-104deg)}
+#login h1{position:relative;text-align:center;font-size:40px;color:#fff5dc;margin:6px 0 18px}
+.lock{position:relative;width:236px;margin:0 auto;padding:14px;background:linear-gradient(160deg,#4a5450,#2d3633);border-radius:10px;box-shadow:0 5px 0 #1d2421,0 10px 18px #0005}
+.lock input{width:100%;height:46px;border:0;border-radius:3px;background:#c8e0a8;color:#1b3010;text-align:center;font-size:24px;letter-spacing:.28em;padding:0 0 0 .28em}
+.lock input::placeholder{font-size:16px;letter-spacing:0;color:#3f5a2b}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.keys button{height:46px;border:0;border-radius:5px;background:#eef0e6;font:400 23px/1 var(--sign);box-shadow:0 3px 0 #9aa394}
+.keys button:active{transform:translateY(3px);box-shadow:none}
+.keys .small{font-size:17px}.keys .go{background:var(--brass);box-shadow:0 3px 0 #9b7426}
+#msg{position:relative;min-height:26px;margin:14px 0 0;text-align:center;color:#fff5dc;font-weight:600}
+.no .lock{animation:no .38s}@keyframes no{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ground{height:clamp(40px,9vh,90px);background:var(--floor2);border-top:10px solid var(--panel2)}
+
+/* 레벨: 복도의 문 */
+#hall{min-height:100%;background:linear-gradient(var(--wall),var(--wall2));display:flex;flex-direction:column}
+#hall h1,#room h1{font-size:clamp(32px,5vw,50px)}
+.lead{padding:10px max(20px,calc(50vw - 600px)) 34px}
+.lead p{margin:6px 0 0}
+.doors{flex:1;display:grid;grid-template-columns:repeat(6,1fr);}
+.bay{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 10px 64px;background:linear-gradient(transparent calc(100% - 236px),var(--trim) 0 calc(100% - 228px),var(--panel) 0 calc(100% - 64px),var(--panel2) 0 calc(100% - 52px),var(--floor1) 0)}
+.bay h2{font-size:30px;margin-bottom:10px}
+.pair{display:flex;width:100%;max-width:190px;height:330px;padding:9px 9px 0;background:var(--trim);box-shadow:0 0 0 2px #0000001f;perspective:900px}
+.way{flex:1;position:relative;border:0;padding:0;background:#33413a;min-width:0}
+.way.has{background:linear-gradient(#fff3c8,var(--glow) 60%,#eebf62)}
+.way.has::after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;background:linear-gradient(#ffe9a8d0,#ffe9a800);clip-path:polygon(0 0,100% 0,125% 100%,-25% 100%)}
+.leaf{position:absolute;inset:0;background:var(--c);box-shadow:inset 0 0 0 1px #0000003a;transform-origin:0 50%;transition:transform .35s;display:flex;flex-direction:column;align-items:center}
+.way:last-child .leaf{transform-origin:100% 50%}
+.leaf::before,.leaf::after{content:"";position:absolute;left:13%;right:13%;border:2px solid #0000002e;box-shadow:inset 1px 1px 0 #ffffff2e}
+.leaf::before{top:104px;height:78px}.leaf::after{bottom:20px;height:92px}
+.knob{position:absolute;top:194px;width:11px;height:11px;border-radius:50%;background:var(--brass);box-shadow:0 1px 2px #0007;right:8px}
+.way:last-child .knob{right:auto;left:8px}
+.plate{margin-top:34px;padding:5px 0 3px;width:82%;background:#fff8e4;color:var(--ink);text-align:center;font:400 22px/1.1 var(--sign);box-shadow:0 1px 2px #0005}
+.count{margin-top:6px;font-size:13px;font-weight:600;color:#fff}
+.way.has .leaf{transform:rotateY(-26deg)}.way.has:last-child .leaf{transform:rotateY(26deg)}
+.way.has:hover .leaf,.way.has:focus-visible .leaf{transform:rotateY(-48deg)}.way.has:last-child:hover .leaf,.way.has:last-child:focus-visible .leaf{transform:rotateY(48deg)}
+.way:disabled{cursor:default}.way:disabled .leaf{filter:saturate(.45) brightness(.82)}
+@media(max-width:1080px){.doors{grid-template-columns:repeat(3,1fr)}.bay{padding-top:34px}}
+@media(max-width:560px){.doors{grid-template-columns:repeat(2,1fr)}.bay{padding-inline:6px}.pair{height:290px}.leaf::after{height:60px}.plate{font-size:20px}}
+
+/* 방: 선반 위의 책 */
+#room{min-height:100%;background:linear-gradient(var(--wall),var(--wall2))}
+.shelf{display:flex;flex-wrap:wrap;gap:44px 0;padding:6px max(20px,calc(50vw - 600px)) 60px}
+.shelf::after{content:"";flex:1 0 0;height:280px;border-bottom:16px solid #9a6f40;box-shadow:0 5px 0 #77532d}
+.book{flex:0 0 280px;border:0;background:none;padding:0 20px;text-align:left;display:flex;flex-direction:column}
+.book .stand{height:296px;display:flex;align-items:flex-end;margin:0 -20px;padding:0 20px;border-bottom:16px solid #9a6f40;box-shadow:0 5px 0 #77532d}
+.book img{display:block;height:280px;width:auto;max-width:236px;object-fit:cover;background:#fff;box-shadow:5px 0 0 #fffaf0,6px 1px 0 #0000003a,12px 0 14px #0000003d;transform-origin:50% 100%;transition:transform .25s}
+.book:hover img,.book:focus-visible img{transform:translateY(-8px) rotate(-1.5deg)}
+.book b{font:400 24px/1.2 var(--sign);margin-top:20px}
+@media(max-width:620px){.shelf::after{height:204px}.book{flex-basis:50%;padding:0 10px}.book .stand{height:220px;margin:0 -10px;padding:0 10px}.book img{height:204px;max-width:100%}.book b{font-size:20px}}
+
+/* 게임 */
+#play{position:fixed;inset:0;display:flex;flex-direction:column;background:#1f3a2f}
+#play .top{display:flex;align-items:center;gap:14px;min-height:42px;padding:0 14px;color:#fff5dc}
+#play .top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#play iframe{flex:1;width:100%;border:0;background:#fff}
+#load{flex:1;display:grid;place-content:center;gap:14px;text-align:center;color:#fff5dc;padding:20px}
+#load progress{width:min(280px,70vw);accent-color:var(--brass)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="login">
+  <div class="frame"><div class="beyond"></div>
+    <form autocomplete="off">
+      <h1>Storybook<br>Escape</h1>
+      <div class="lock">
+        <input id="pw" type="password" inputmode="numeric" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password">
+        <div class="keys" id="keys"></div>
+      </div>
+      <p id="msg" role="status">비밀번호를 누르고 문을 열어요.</p>
+    </form>
+  </div>
+  <div class="ground"></div>
+</main>
+
+<main id="hall" hidden>
+  <div class="bar"><span class="name">Storybook Escape</span><button class="text" data-out>로그아웃</button></div>
+  <div class="lead"><h1 tabindex="-1">내 레벨 문을 열어요</h1><p>불이 켜진 문에 책이 있어요.</p></div>
+  <div class="doors" id="doors"></div>
+</main>
+
+<main id="room" hidden>
+  <div class="bar"><button class="text" onclick="go('')">레벨 다시 고르기</button><button class="text" data-out>로그아웃</button></div>
+  <div class="lead"><h1 tabindex="-1" id="roomName"></h1><p id="roomNote"></p></div>
+  <div class="shelf" id="shelf"></div>
+</main>
+
+<main id="play" hidden>
+  <div class="top"><button class="text" id="back">책 목록으로</button><span id="playName"></span></div>
+  <div id="load"><span id="loadText" role="status"></span><progress id="bar" max="1"></progress><button class="text" id="again" hidden>다시 불러오기</button></div>
+</main>
+
+<script>
+const COURSES=[['DSC','#c8782c'],['DSD','#a8892a'],['LSA','#2f7f86'],['LSB','#41679b'],['LSC','#74568f'],['LSD','#a3485c']];
+const LEVELS=COURSES.flatMap(([c])=>[c+1,c+2]);
+const $=id=>document.getElementById(id),SK='storybook-escape-key';
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let key=null,books=[],covers={},job=0,frameUrl='';
+
+/* 잠금 풀기. 나중에 학생 아이디 로그인으로 바꿀 때는 unlock()과 로그인 화면만 바꾸면 된다. */
+const dec=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+async function get(u,opt){const r=await fetch(u,opt);if(!r.ok)throw Error('HTTP '+r.status);return r}
+async function unlock(pw){
+  const L=await(await get('data/lock.json',{cache:'no-cache'})).json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:ub(L.salt),iterations:L.iter},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  try{return new Uint8Array(await dec(k,ub(L.key)))}catch{return null}
+}
+async function enter(raw){
+  const k=await aes(raw),cat=new Uint8Array(await(await get('data/catalog.bin',{cache:'no-cache'})).arrayBuffer());
+  books=JSON.parse(new TextDecoder().decode(await dec(k,cat))).books;key=k;
+}
+
+const NOTE='비밀번호를 누르고 문을 열어요.';
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','지움','0','열기'].map(t=>`<button type="${t==='열기'?'submit':'button'}" class="${t==='열기'?'small go':t==='지움'?'small':''}">${t}</button>`).join('');
+$('keys').onclick=e=>{const t=e.target.textContent;if(e.target.type!=='button')return;$('pw').value=t==='지움'?$('pw').value.slice(0,-1):$('pw').value+t;$('msg').textContent=NOTE};
+$('login').querySelector('form').onsubmit=async e=>{
+  e.preventDefault();const L=$('login'),pw=$('pw').value.trim();
+  if(!pw){$('msg').textContent='비밀번호를 먼저 눌러 주세요.';return}
+  if(L.busy)return;L.busy=true;L.classList.remove('no');$('msg').textContent='확인하고 있어요.';
+  try{
+    const raw=await unlock(pw);
+    if(!raw){L.classList.add('no');$('pw').value='';$('msg').textContent='비밀번호가 달라요. 다시 눌러 주세요.'}
+    else{await enter(raw);try{sessionStorage.setItem(SK,btoa(String.fromCharCode(...raw)))}catch{}
+      $('msg').textContent='열렸어요!';document.activeElement.blur();L.classList.add('open');await new Promise(r=>setTimeout(r,800));route()}
+  }catch(err){console.error(err);$('msg').textContent=window.isSecureContext?'인터넷 연결을 확인하고 다시 열어 주세요.':'https 주소로 접속해 주세요.'}
+  L.busy=false;
+};
+document.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem(SK)}catch{}key=null;books=[];for(const i in covers)URL.revokeObjectURL(covers[i]);covers={};$('pw').value='';$('msg').textContent=NOTE;$('login').classList.remove('open','no');history.replaceState(null,'',location.pathname);route()});
+
+/* 화면 이동: #DSC1 , #DSC1/chicken-little */
+const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
+addEventListener('hashchange',route);
+function show(id){for(const v of['login','hall','room','play'])$(v).hidden=v!==id;if(id!=='play')closeGame();scrollTo(0,0);if(id==='hall'||id==='room')$(id).querySelector('h1').focus({preventScroll:true})}
+function route(){
+  if(!key)return show('login');
+  const[lv,id]=decodeURIComponent(location.hash.slice(1)).split('/');
+  if(!LEVELS.includes(lv))return hall();
+  const b=id&&books.find(b=>b.id===id&&b.levels.includes(lv));b?play(lv,b):room(lv);
+}
+function hall(){
+  $('doors').innerHTML=COURSES.map(([c,col])=>`<section class="bay" style="--c:${col}"><h2>${c}</h2><div class="pair">${[1,2].map(n=>{const l=c+n,k=books.filter(b=>b.levels.includes(l)).length;
+    return `<button class="way${k?' has':''}" ${k?`onclick="go('${l}')"`:'disabled'} aria-label="${l}, ${k?'책 '+k+'권':'준비 중'}"><span class="leaf"><span class="plate">${l}</span><span class="count">${k?'책 '+k+'권':'준비 중'}</span><span class="knob"></span></span></button>`}).join('')}</div></section>`).join('');
+  show('hall');
+}
+function room(lv){
+  const L=books.filter(b=>b.levels.includes(lv));
+  $('roomName').textContent=lv;$('roomNote').textContent=L.length?'읽은 책을 골라 주인공이 되어 보세요.':'아직 책이 없어요. 다른 레벨을 골라 주세요.';
+  $('shelf').replaceChildren(...L.map(b=>{const el=document.createElement('button');el.className='book';el.onclick=()=>go(lv+'/'+b.id);
+    const s=document.createElement('span'),im=new Image(),t=document.createElement('b'),n=document.createElement('span');s.className='stand';im.alt='';t.textContent=b.title;n.textContent=b.lesson;s.append(im);el.append(s,t,n);cover(b).then(u=>im.src=u).catch(console.error);return el}));
+  show('room');
+}
+async function cover(b){return covers[b.id]??=URL.createObjectURL(new Blob([await dec(key,new Uint8Array(await(await get(`data/covers/${b.id}.bin?v=${b.v}`)).arrayBuffer()))],{type:'image/jpeg'}))}
+function closeGame(){job++;speechSynthesis?.cancel();$('play').querySelector('iframe')?.remove();if(frameUrl){URL.revokeObjectURL(frameUrl);frameUrl=''}}
+async function play(lv,b){
+  closeGame();show('play');closeGame();const me=job;
+  $('playName').textContent=b.title;$('back').onclick=()=>go(lv);$('load').hidden=false;$('again').hidden=true;$('bar').hidden=false;$('bar').value=0;$('loadText').textContent='이야기를 펼치고 있어요.';
+  try{
+    const r=await get(`data/books/${b.id}.bin?v=${b.v}`),total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let n=0;
+    for(;;){const{done,value}=await rd.read();if(me!==job){rd.cancel();return}if(done)break;parts.push(value);n+=value.length;if(total)$('bar').value=Math.min(1,n/total)}
+    const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+    const html=await dec(key,all);if(me!==job)return;
+    frameUrl=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+    const f=document.createElement('iframe');f.title=b.title;f.allow='autoplay; clipboard-write';
+    f.onload=()=>{$('load').hidden=true;try{const c=f.contentDocument.getElementById('className');if(c&&!c.value)c.value=lv}catch{}f.focus()};
+    f.src=frameUrl;$('play').append(f);
+  }catch(err){if(me!==job)return;console.error(err);$('loadText').textContent='불러오지 못했어요. 인터넷 연결을 확인해 주세요.';$('bar').hidden=true;$('again').hidden=false;$('again').onclick=()=>play(lv,b)}
+}
+
+(async()=>{let s=null;try{s=sessionStorage.getItem(SK)}catch{}if(s)try{await enter(ub(s))}catch{}route()})();
+</script>
+</body>
+</html>
