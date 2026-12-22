@@ -189,6 +189,7 @@ async function play(lv,b){
   closeGame();show('play');closeGame();const me=job;
   $('playName').textContent=b.title;$('back').onclick=()=>go(lv);$('load').hidden=false;$('again').hidden=true;$('bar').hidden=false;$('bar').value=0;$('loadText').textContent='이야기를 펼치고 있어요.';
   try{
+    try{const nb=JSON.parse(new TextDecoder().decode(await dec(key,new Uint8Array(await(await get('data/catalog.bin',{cache:'no-cache'})).arrayBuffer())))).books;if(me!==job)return;books=nb;b=nb.find(x=>x.id===b.id)||b}catch(e){console.warn(e)}
     const r=await get(`data/books/${b.id}.bin?v=${b.v}`),total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let n=0;
     for(;;){const{done,value}=await rd.read();if(me!==job){rd.cancel();return}if(done)break;parts.push(value);n+=value.length;if(total)$('bar').value=Math.min(1,n/total)}
     const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
